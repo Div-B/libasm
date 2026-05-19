@@ -18,5 +18,18 @@ int main(void)
     printf("ft_strcpy:   %s\n", dst2);
 
     printf("return test: %p == %p\n", dst2, ft_strcpy(dst2, "abc"));
+
+
+    printf("strcmp abc abc: %d\n", strcmp("abc", "abc"));
+    printf("ft      abc abc: %d\n", ft_strcmp("abc", "abc"));
+
+    printf("strcmp abc abd: %d\n", strcmp("abc", "abd"));
+    printf("ft      abc abd: %d\n", ft_strcmp("abc", "abd"));
+
+    printf("strcmp abd abc: %d\n", strcmp("abd", "abc"));
+    printf("ft      abd abc: %d\n", ft_strcmp("abd", "abc"));
+
+    printf("strcmp empty abc: %d\n", strcmp("", "abc"));
+    printf("ft      empty abc: %d\n", ft_strcmp("", "abc"));
     return 0;
 }
