@@ -1,6 +1,7 @@
 #include "libasm.h"
 #include <stdio.h>
 #include <string.h>
+#include <errno.h>
 
 int main(void)
 {
@@ -31,5 +32,15 @@ int main(void)
 
     printf("strcmp empty abc: %d\n", strcmp("", "abc"));
     printf("ft      empty abc: %d\n", ft_strcmp("", "abc"));
+
+
+    ft_write(1, "Hello from ft_write\n", 20);
+
+    errno = 0;
+    ssize_t ret = ft_write(-1, "bad\n", 4);
+
+    printf("ret: %zd\n", ret);
+    printf("errno: %d\n", errno);
+    perror("ft_write");
     return 0;
 }
