@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 int main(void)
 {
@@ -42,5 +44,29 @@ int main(void)
     printf("ret: %zd\n", ret);
     printf("errno: %d\n", errno);
     perror("ft_write");
+
+
+    char buf[100];
+    int fd;
+
+    fd = open("Makefile", O_RDONLY);
+    if (fd == -1)
+        return 1;
+
+    ret = ft_read(fd, buf, 20);
+    buf[ret] = '\0';
+
+    printf("read returned: %zd\n", ret);
+    printf("buffer: [%s]\n", buf);
+
+    close(fd);
+
+    errno = 0;
+    ret = ft_read(-1, buf, 20);
+
+    printf("bad read ret: %zd\n", ret);
+    printf("errno: %d\n", errno);
+    perror("ft_read");
+
     return 0;
 }
