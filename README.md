@@ -65,12 +65,12 @@ libasm/
 ├── main.c
 └── tests/
     ├── test_main.c
-    ├── test_strlen.c
-    ├── test_strcpy.c
-    ├── test_strcmp.c
-    ├── test_strdup.c
-    ├── test_read.c
-    └── test_write.c
+    ├── test_ft_strlen.c
+    ├── test_ft_strcpy.c
+    ├── test_ft_strcmp.c
+    ├── test_ft_strdup.c
+    ├── test_ft_read.c
+    └── test_ft_write.c
 ```
 
 - `libasm.h` — Public C interface for the assembly functions.
@@ -175,7 +175,7 @@ The automated test suite is organized into independent modules for each implemen
 
 | Function | Coverage |
 |---|---|
-| `ft_strlen` | Empty strings, embedded null characters, special characters, extended byte values and long strings. |
+| `ft_strlen` | Empty strings, embedded null characters, special characters, and long strings. |
 | `ft_strcpy` | Return pointer, null termination, destination boundaries, exact-capacity buffers and byte preservation. |
 | `ft_strcmp` | Equal strings, different lengths, prefixes, case sensitivity, unsigned byte comparison and long strings. |
 | `ft_strdup` | Allocation, independent memory ownership, repeated allocations, empty strings and long strings. |
