@@ -19,6 +19,8 @@ endif
 SRCS = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 OBJS = $(SRCS:.s=.o)
 TEST		=	test
+TEST_SRCS = tests/test_main.c tests/test_ft_strlen.c
+TEST_BIN = test_suite
 
 all: $(NAME)
 
@@ -29,13 +31,15 @@ $(NAME): $(OBJS)
 	$(ASM) $(ASMFLAGS)  $< -o $@
 test: $(NAME)
 	$(CC) $(CFLAGS) main.c $(NAME) -o test
-
+check: $(NAME)
+	$(CC) $(CFLAGS) $(TEST_SRCS) $(NAME) -o $(TEST_BIN)
+	./$(TEST_BIN)
 clean:
 	rm -f $(OBJS)
 
 fclean: clean
-	rm -f $(NAME) test
+	rm -f $(NAME) test $(TEST_BIN)
 
 re: fclean all
 
-.PHONY: all clean fclean re test
+.PHONY: all clean fclean re test check
