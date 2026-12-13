@@ -6,6 +6,7 @@ void test_strcpy(void);
 void test_strcmp(void);
 void test_strdup(void);
 void test_read(void);
+void test_write(void);
 
 int main(void)
 {
@@ -30,5 +31,11 @@ int main(void)
     printf("Running ft_read tests...\n");
     test_read();
     printf("All ft_read tests passed.\n");
+
+    printf("Running ft_write tests...\n");
+    test_write();
+    printf("All ft_write tests passed.\n");
+
+    printf("\nAll six function test suites passed.\n");
     return EXIT_SUCCESS;
 }
