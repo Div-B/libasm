@@ -54,7 +54,14 @@ int main(void)
     if (fd == -1)
         return 1;
 
-    ret = ft_read(fd, buf, 20);
+    ret = ft_read(fd, buf, sizeof(buf) - 1);
+    if (ret < 0)
+    {
+        perror("ft_read:");
+        close(fd);
+        return EXIT_FAILURE;
+    }
+
     buf[ret] = '\0';
 
     printf("read returned: %zd\n", ret);
@@ -73,7 +80,19 @@ int main(void)
     char *s2;
 
     s1 = strdup("hello");
+    if( s1 == NULL)
+    {
+        perror("strdup");
+        return EXIT_FAILURE;
+    }
     s2 = ft_strdup("hello");
+    if( s2 == NULL)
+    {
+        perror("ft_strdup");
+        free(s1);
+        return EXIT_FAILURE;
+    }
+
 
     printf("real strdup: %s\n", s1);
     printf("ft_strdup:   %s\n", s2);
