@@ -2,8 +2,8 @@ bits 64
 
 section .text
 
-global _ft_strcmp
-_ft_strcmp:
+global SYM(ft_strcmp)
+SYM(ft_strcmp):
     xor rcx, rcx
 
 .loop:
