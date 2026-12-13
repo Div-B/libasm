@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <stdlib.h>
 
 int main(void)
 {
@@ -67,6 +68,20 @@ int main(void)
     printf("bad read ret: %zd\n", ret);
     printf("errno: %d\n", errno);
     perror("ft_read");
+
+    char *s1;
+    char *s2;
+
+    s1 = strdup("hello");
+    s2 = ft_strdup("hello");
+
+    printf("real strdup: %s\n", s1);
+    printf("ft_strdup:   %s\n", s2);
+
+    printf("different pointers? %s\n", s1 != s2 ? "yes" : "no");
+
+    free(s1);
+    free(s2);
 
     return 0;
 }
