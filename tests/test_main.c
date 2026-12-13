@@ -4,6 +4,7 @@
 void test_strlen(void);
 void test_strcpy(void);
 void test_strcmp(void);
+void test_strdup(void);
 
 int main(void)
 {
@@ -21,5 +22,8 @@ int main(void)
     test_strcmp();
     printf("All ft_strcmp tests passed.\n");
 
+    printf("Running ft_strdup tests...\n");
+    test_strdup();
+    printf("All ft_strdup tests passed.\n");
     return EXIT_SUCCESS;
 }
