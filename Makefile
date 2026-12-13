@@ -19,7 +19,7 @@ endif
 SRCS = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 OBJS = $(SRCS:.s=.o)
 TEST		=	test
-TEST_SRCS = tests/test_main.c tests/test_ft_strlen.c
+TEST_SRCS = tests/test_main.c tests/test_ft_strlen.c tests/test_ft_strcpy.c
 TEST_BIN = test_suite
 
 all: $(NAME)
