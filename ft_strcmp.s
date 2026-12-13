@@ -1,5 +1,5 @@
 bits 64
-
+%include "platform.inc"
 section .text
 
 global SYM(ft_strcmp)
