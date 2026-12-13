@@ -1,25 +1,26 @@
 bits 64
+%include "platform.inc"
 
 section .text
 
-global _ft_strdup
-extern _malloc
-extern _ft_strlen
-extern _ft_strcpy
+global SYM(ft_strdup)
+extern SYM(malloc)
+extern SYM(ft_strlen)
+extern SYM(ft_strcpy)
 
-_ft_strdup:
+SYM(ft_strdup):
     push rdi
-    call _ft_strlen
+    call SYM(ft_strlen)
     inc rax
     mov rdi, rax
-    call _malloc
+    call SYM(malloc)
 
     cmp rax, 0
     je .malloc_fail
 
     mov rsi, [rsp]
     mov rdi, rax
-    call _ft_strcpy
+    call SYM(ft_strcpy)
     add rsp, 8
     ret
 

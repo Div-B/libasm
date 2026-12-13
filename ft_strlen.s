@@ -1,9 +1,10 @@
 bits 64
+%include "platform.inc"
 
 section .text
-global _ft_strlen ; ft_strlen for linux
+global SYM(ft_strlen)
 
-_ft_strlen:
+SYM(ft_strlen):
     xor rax, rax
 
 .loop:

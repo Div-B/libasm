@@ -1,9 +1,10 @@
 bits 64
+%include "platform.inc"
 
 section .text
-global _ft_strcpy
+global SYM(ft_strcpy)
 
-_ft_strcpy:
+SYM(ft_strcpy):
     mov rax, rdi 
     push rbx
     xor rbx,rbx

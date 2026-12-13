@@ -1,10 +1,20 @@
 NAME = libasm.a
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -arch x86_64
-# linux CFLAGS = -Wall -Wextra -Werror
 ASM = nasm
-#ASMFLAGS = -f elf64 linux
-ASMFLAGS = -f macho64 #macos
+
+OS := $(shell uname -s)
+
+CFLAGS = -Wall -Wextra -Werror
+
+ifeq ($(OS),Darwin)
+    CFLAGS += -arch x86_64
+    ASMFLAGS = -f macho64 -DPLATFORM_MACOS
+else ifeq ($(OS),Linux)
+    CFLAGS += -m64
+    ASMFLAGS = -f elf64 -DPLATFORM_LINUX
+else
+    $(error Unsupported operating system: $(OS))
+endif
 
 SRCS = ft_strlen.s ft_strcpy.s ft_strcmp.s ft_write.s ft_read.s ft_strdup.s
 OBJS = $(SRCS:.s=.o)
@@ -15,8 +25,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
-%.o: %.s
-	$(ASM) $(ASMFLAGS) $< -o $@
+%.o: %.s platform.inc
+	$(ASM) $(ASMFLAGS)  $< -o $@
 test: $(NAME)
 	$(CC) $(CFLAGS) main.c $(NAME) -o test
 
